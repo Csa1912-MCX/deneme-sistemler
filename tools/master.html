@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İzmir Emlak Gündemi</title>
+<meta name="description" content="İzmir konut, kira, kredi, kentsel dönüşüm, ulaşım, proje ve mevzuat haberleri. TÜİK ve Merkez Bankası verileriyle ilçe ilçe İzmir emlak piyasası.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 64%22%3E%3Crect width=%2240%22 height=%2264%22 fill=%22white%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4261c%22 stroke-width=%224%22%3E%3Cpath d=%22M12 22 20 9l8 13M8 36h24M10 36v22M30 36v22M5 61h30%22/%3E%3Crect x=%2211%22 y=%2222%22 width=%2218%22 height=%2214%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE  independent city newspaper: neutral, dense, exact
+   IDEA   a printed broadsheet for İzmir property: masthead, breaking line, front page, section pages, data desk
+   PICTURE the gulf at golden hour as the front-page photograph; a district radar and city comparison on the data desk
+   COLOUR newsprint white, ink #121417, one press red #d4261c, warm greys; night #0e1012
+   TYPE   Newsreader headlines, Source Serif 4 reading, Inter Tight labels
+   LAYOUT laptop: masthead, ticker, front page (lead + side column), latest + rail, data desk, section strips, footer; phone stacked */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1a1d21;--soft:#646b74;--line:#e6eaee;--red:#d4261c;--tint:#f3f7fa;--desk:#f3f7fa;--h:"Newsreader",Georgia,serif;--b:"Source Serif 4",Georgia,serif;--l:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.lab{font:500 13px/1.35 var(--l);color:var(--soft)}
+.util{border-bottom:1px solid var(--line);font:500 13px/1 var(--l);color:var(--soft)}
+.util .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;padding-block:10px}
+.util b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.util .r{display:flex;gap:18px;flex-wrap:wrap}
+.util .dn{color:var(--red)}
+.mast .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:26px 0}
+.logo{display:inline-flex;align-items:center;gap:.22em;font:700 clamp(38px,7vw,92px)/.95 var(--h);letter-spacing:-.035em}
+.logo i{font-weight:500}
+.logo svg{width:.62em;height:.95em;flex:none;color:var(--red)}
+.tagline{margin:12px 0 0;font:500 16px/1.4 var(--l);color:var(--soft)}
+.partner{display:inline-flex;align-items:center;gap:10px;margin:16px 0 18px;padding:9px 18px 9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--tint);font:500 15px/1.2 var(--l);color:var(--soft)}
+.partner b{color:var(--ink);font-weight:700}
+.partner .pm{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 13px var(--l)}
+.kunye{align-self:stretch;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;font:500 14px/1.4 var(--l);color:var(--soft);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.kunye b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.brief{align-self:stretch;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:10px 0;font:500 14px/1.45 var(--l);color:var(--soft);border-bottom:1px solid var(--line)}
+.brief a{color:var(--ink);font-weight:600}
+.brief a:hover{text-decoration:underline}
+.brief .dotr{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:middle;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px}
+.cats{display:flex;gap:0;overflow-x:auto;flex:1;scrollbar-width:none}
+.cat{flex:none;min-height:48px;padding:0 13px;border:0;background:none;font:600 15px var(--l);cursor:pointer;border-bottom:3px solid transparent;color:var(--soft)}
+.cat:hover{color:var(--ink)}
+.cat[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+.sbtn{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:none;font:500 14px var(--l);color:var(--soft);cursor:pointer}
+.ticker{border-bottom:1px solid var(--line);font:600 15px/1 var(--l);overflow:hidden}
+.ticker .wrap{display:flex;align-items:center;gap:14px}
+.ticker .tag{flex:none;background:var(--red);color:#fff;padding:8px 10px;border-radius:2px;font-size:13px}
+.track{display:flex;gap:56px;white-space:nowrap;padding-block:13px;animation:tick 90s linear infinite}
+.track a{flex:none}
+.track a::before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin-right:10px;vertical-align:middle}
+.track a:hover{text-decoration:underline}
+@keyframes tick{to{transform:translateX(-50%)}}
+.front{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;padding-block:26px}
+.photo{position:relative;overflow:hidden;min-height:clamp(340px,40vw,520px);background:#ff9a66;color:#fff;display:block}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,34px);background:linear-gradient(transparent,rgba(8,10,12,.85) 50%)}
+.photo h2{font-size:clamp(30px,3.6vw,50px);line-height:1.04;margin:10px 0;max-width:20em}
+.photo p{margin:0;font-size:18px;max-width:38em;opacity:.92}
+.kick{display:inline-block;font:700 12px/1 var(--l);background:var(--red);color:#fff;padding:6px 8px;border-radius:2px}
+.side{display:flex;flex-direction:column}
+.mini{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.side .mini:first-child{padding-top:0}
+.mini h3{font-size:19px;line-height:1.18;margin-top:4px}
+.mini:hover h3,.card:hover h3,.row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.thumb{display:block;overflow:hidden;aspect-ratio:4/3}
+.thumb svg{display:block;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font:500 13px var(--l);color:var(--soft)}
+.meta .c{color:var(--red);font-weight:700}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:4px solid var(--ink);padding-top:10px;margin-bottom:20px}
+.sh h2{font-size:clamp(26px,2.6vw,34px)}
+.sh button{min-height:40px;border:0;background:none;font:600 14px var(--l);color:var(--red);cursor:pointer}
+.band{padding-block:clamp(28px,4vw,52px)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.card .thumb{aspect-ratio:16/10;margin-bottom:12px}
+.card h3{font-size:21px;line-height:1.15;margin:6px 0}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.rail{display:flex;flex-direction:column;gap:30px}
+.box h2{font-size:22px;border-top:4px solid var(--ink);padding-top:10px;margin-bottom:6px}
+.top5{list-style:none;margin:0;padding:0;counter-reset:n}
+.top5 li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font:600 16px/1.3 var(--l)}
+.top5 li::before{content:counter(n);font:700 30px/1 var(--h);color:var(--red)}
+.top5 li:hover{text-decoration:underline}
+.calc{background:var(--tint);padding:18px}
+.calc label{display:block;font:600 14px var(--l);margin:12px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:100%;min-height:46px;font-size:16px;padding:0 12px;border:1px solid var(--line);background:var(--bg)}
+.calc input[type=range]{width:100%;accent-color:var(--red);min-height:30px}
+.res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.res .big{font:700 38px/1 var(--h);white-space:nowrap}
+.res small{display:block;font:500 13px/1.5 var(--l);color:var(--soft);margin-top:6px}
+.agenda{list-style:none;margin:0;padding:0}
+.spon{border:1px solid var(--line);border-top:4px solid var(--red);padding:18px}
+.spon .lab{margin-bottom:6px}
+.spon h2{border:0;padding:0;font-size:24px;margin:0 0 6px}
+.spon p{margin:0 0 10px;font-size:15px;color:var(--soft)}
+.spon div{font:600 15px/1.6 var(--l)}
+.agenda li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font:500 15px/1.35 var(--l)}
+.agenda b{font:700 15px var(--l);color:var(--red);white-space:nowrap}
+.desk{background:var(--desk)}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.panel{background:#fff;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel h3{font-size:22px;line-height:1.2}
+.panel svg{width:100%;height:auto;display:block}
+.dot{cursor:pointer}
+.dot:hover circle.m,.dot.on circle.m{fill:var(--red)}
+.rinfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.rinfo .n{font:700 42px/1 var(--h);grid-row:span 2}
+.rinfo b{font:700 17px var(--l)}
+.rinfo span{font-size:15px;color:var(--soft)}
+.rinfo a{text-decoration:underline}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--soft);font:600 14px var(--l);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmp{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.6em;gap:8px 10px;align-items:center;font:500 14px var(--l);margin-bottom:12px}
+.cmp i{display:block;height:12px;background:#c3cbd4}
+.cmp.iz i{background:var(--red)}
+.cmp.iz{font-weight:700}
+.cmp .v{text-align:right;font-variant-numeric:tabular-nums}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;border-top:1px solid var(--line);padding-top:14px}
+.tf b{display:block;font:700 30px/1 var(--h);white-space:nowrap}
+.tf span{font:500 13px/1.4 var(--l);color:var(--soft)}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:18px;line-height:1.2;margin-top:4px}
+.empty{color:var(--soft);font:500 15px var(--l)}
+footer{border-top:4px solid var(--ink);font:500 14px/1.65 var(--l);color:var(--soft);margin-top:clamp(28px,4vw,52px)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-block:32px}
+footer .fl{font:700 28px/1 var(--h);color:var(--ink);margin-bottom:8px}
+footer b{color:var(--ink);display:block;margin-bottom:4px}
+footer button{background:none;border:0;padding:0;color:var(--soft);cursor:pointer;font:inherit;text-align:left}
+footer button:hover{color:var(--ink)}
+#reader{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+#reader.open{display:block}
+.prog{position:sticky;top:0;height:4px;background:var(--line);z-index:2}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.rbar{position:sticky;top:4px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.rbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.rbar .rl{font:700 22px var(--h)}
+.x{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;font:600 14px var(--l);cursor:pointer}
+.art{max-width:760px;margin:0 auto;padding:30px 16px 64px}
+.art h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:14px 0 16px}
+.art .spot{font-size:21px;line-height:1.45;color:var(--soft);margin:0 0 22px}
+.art .hero-i{aspect-ratio:16/8;overflow:hidden;margin:0 0 8px}
+.art .hero-i svg{display:block;width:100%;height:100%}
+.art figcaption{font:500 13px var(--l);color:var(--soft);margin-bottom:26px}
+.art .body p{margin:0 0 1.1em;font-size:19px;line-height:1.7}
+.art .body p:first-child::first-letter{float:left;font:700 74px/.82 var(--h);margin:8px 10px 0 0}
+.pq{border-left:4px solid var(--red);margin:30px 0;padding:4px 0 4px 22px;font:500 clamp(24px,3vw,30px)/1.25 var(--h)}
+.note{background:var(--tint);padding:18px 22px;margin:30px 0}
+.note b{font:700 15px var(--l)}
+.note p{margin:6px 0 0;font-size:17px}
+.note small{display:block;font:500 13px var(--l);color:var(--soft);margin-top:10px}
+.faq h2{font-size:26px;margin:8px 0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font:600 17px/1.4 var(--l);cursor:pointer;min-height:32px}
+.faq details p{margin:8px 0 0}
+.srcl{font:500 14px var(--l);color:var(--soft);margin-top:24px}
+.srcl a{color:var(--ink);text-decoration:underline}
+.srcl b{color:var(--ink)}
+.pol h2{font-size:26px;margin:28px 0 10px}
+.scroll{overflow-x:auto}
+.pol table{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--l)}
+.pol th,.pol td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pol th{font-weight:700;color:var(--soft);font-size:13px}
+.pol td:first-child{font-weight:700;width:38%}
+.pol ol{padding-left:22px}
+.pol li{margin-bottom:8px}
+#search{position:fixed;inset:0;z-index:60;background:rgba(30,40,50,.35);display:none;padding:10vh 16px}
+#search.open{display:block}
+.sp{max-width:680px;margin:0 auto;background:var(--bg);padding:18px}
+.sp input{width:100%;min-height:52px;font-size:18px;padding:0 14px;border:2px solid var(--ink);background:var(--bg)}
+.sp ul{list-style:none;margin:10px 0 0;padding:0;max-height:50vh;overflow:auto}
+.sp li{padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer;font:600 16px/1.35 var(--l)}
+.sp li:hover{text-decoration:underline}
+.sp .none{color:var(--soft);font-weight:500;cursor:default;text-decoration:none}
+@media(max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.front,.duo,.secs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brief{display:none}.kunye span:nth-child(2),.kunye span:nth-child(3){display:none}.tagline{font-size:15px}.partner{font-size:14px;margin:14px 0}.grid,.rail,footer .wrap{grid-template-columns:minmax(0,1fr)}.util .r span:nth-child(n+2){display:none}.photo{min-height:430px}.mini{grid-template-columns:84px minmax(0,1fr)}.row{grid-template-columns:96px minmax(0,1fr)}.cmp{grid-template-columns:4.8em minmax(0,1fr) 3.4em}}
+.vap{animation:sail 90s linear infinite}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(-1500px)}}
+.shim rect{animation:glint 4s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.track,.vap,.shim rect{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><div>Piyasa özeti</div><div class="r"><span>Ekim satış <b>6.803</b> <span class="dn">−%24,3</span></span><span>Konut fiyatı <b>+%17,9</b> yıllık</span><span>Kredi <b>%2,87</b> aylık</span></div></div></div>
+
+<header class="mast"><div class="wrap">
+<a class="logo" href="#" id="home" aria-label="İzmir Emlak Gündemi, ana sayfa"><svg viewBox="0 0 40 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M20 3v6"/><path d="M12 22 20 9l8 13"/><rect x="11" y="22" width="18" height="14"/><circle cx="20" cy="29" r="4"/><path d="M8 36h24M10 36v22M30 36v22M15 58V44a5 5 0 0 1 10 0v14M5 61h30"/></svg><span>İzmir <i>Emlak</i> Gündemi</span></a>
+<p class="tagline">Konut, kira, kredi ve kentsel dönüşüm. Gün boyu güncel haber.</p>
+<div class="partner"><span class="pm">A</span><span><b>Asisst Gayrimenkul &amp; İnşaat</b> katkılarıyla</span></div>
+<div class="kunye"><span id="date">29 Kasım 2026 Pazar</span><span>Cilt I, Sayı 1</span><span>İzmir</span><span>Saat <b id="clock">--:--</b></span><span>Son güncelleme <b id="upd"></b></span></div>
+<div class="brief" id="brief"></div>
+</div></header>
+
+<nav aria-label="Bölümler"><div class="wrap"><div class="cats" id="cats"></div><button class="sbtn" id="sopen" aria-label="Haberlerde ara">Ara /</button></div></nav>
+
+<div class="ticker" aria-label="Son haberler"><div class="wrap"><span class="tag">Son dakika</span><div style="overflow:hidden;flex:1"><div class="track" id="track"></div></div></div></div>
+
+<main id="main"></main>
+
+<footer><div class="wrap">
+<div><div class="fl">İzmir Emlak Gündemi</div>İzmir merkezli bağımsız emlak haber sitesi. Haberler TÜİK, TCMB, İzmir Büyükşehir Belediyesi ve yerel basından derlenir, özgün olarak yazılır; her haberde kaynak bağlantısı bulunur.</div>
+<div><b>Bölümler</b><div id="fcats"></div></div>
+<div><b>Künye</b>Yayın: İzmir Emlak Gündemi<br>Asisst Gayrimenkul &amp; İnşaat katkılarıyla yayınlanır. Haber içerikleri destekçiden bağımsızdır.<br>Güncelleme: her gün 07:41–22:41 arası 3 saatte bir.</div>
+<div><b>Yayın ilkeleri</b><a href="#kaynaklar" style="text-decoration:underline">Kaynaklarımız ve yayın ilkelerimiz</a><br><br><b>Uyarı</b>İçerikler bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Rakamlar yayın tarihindeki verilere dayanır.</div>
+</div></footer>
+
+<div id="reader" role="dialog" aria-modal="true" aria-label="Haber"><div class="prog"><i id="pbar"></i></div><div class="rbar"><div class="wrap"><a class="rl" href="#" id="rhome" aria-label="Ana sayfa">İzmir <i>Emlak</i> Gündemi</a><span style="display:flex;gap:8px"><button class="x" id="copy">Kopyala</button><button class="x" id="close" aria-label="Kapat">Kapat ✕</button></span></div></div><article class="art" id="art"></article></div>
+
+<div id="search" role="dialog" aria-modal="true" aria-label="Arama"><div class="sp"><input id="q" type="search" placeholder="Haberlerde ara: kira, Menemen, metro, tapu…" aria-label="Arama"><ul id="sr"></ul></div></div>
+
+<script>
+{
+/* DATA-START: zamanlanmış güncelleme yalnızca bu blokla UPDATED satırını değiştirir. Her haber: id, cat, vs (resmî/veri kaynağı adı), date, iso (YYYY-AA-GG), imp (1-10 önem), mans (yalnızca bir haberde true), read, sc (city|chart|crane|coast|key|tower|metro|doc), title, spot, pq, body[], note? (yalnızca onaylı uzman görüşü), faq[], src[ad,url], d[ilçeler] */
+const UPDATED="4 Aralık 2026, 19:43";
+const CATS=["Manşet","Piyasa","Kira","Kredi","Kentsel Dönüşüm","Projeler","Ulaşım","Mevzuat"];
+const DIST=[["Menemen",855,300,50,"r"],["Çiğli",387,214,118,"t"],["Karşıyaka",587,318,150,"b"],["Bayraklı",561,428,166,"t"],["Bornova",307,522,200,"t"],["Konak",359,352,262,"r"],["Buca",716,486,282,"r"],["Karabağlar",383,368,330,"b"],["Torbalı",570,500,360,"r"]];
+const CMP={fiyat:{t:"Konut fiyatında İzmir, üç büyükşehrin en yavaşı",r:[["İstanbul",24.8],["Ankara",22.7],["Türkiye",21.1],["İzmir",17.9]]},kira:{t:"Yeni kirada da İzmir'deki yıllık artış en düşük",r:[["İstanbul",31],["Ankara",26.6],["Türkiye",24.5],["İzmir",20]]}};
+const DRAFT="Taslak uzman görüşü. Ersin Suer'in onayından sonra yayına alınır.";
+const A=[
+{id:"aralik-kira-artis-siniri",cat:"Kira",vs:"TÜİK Tüketici Fiyat Endeksi, Kasım 2026",date:"3 Aralık 2026",read:"3 dk",sc:"city",iso:"2026-12-03",imp:9,mans:true,
+ title:"Aralıkta yenilenen kira sözleşmelerinde artış sınırı yüzde 31,13",
+ spot:"TÜİK'in kasım enflasyonunu açıklamasıyla aralıkta yenilenecek konut ve iş yeri kiralarında uygulanabilecek en yüksek artış oranı netleşti. Yıllık enflasyon kasımda yüzde 30,08'e yükseldi.",
+ pq:"Sözleşme yenilemede artış, tüketici fiyatlarının 12 aylık ortalama değişimini geçemiyor.",
+ body:["Türkiye İstatistik Kurumu'nun (TÜİK) bugün yayımladığı Kasım 2026 Tüketici Fiyat Endeksi verilerine göre tüketici fiyatlarındaki on iki aylık ortalama değişim yüzde 31,13 oldu. Türk Borçlar Kanunu'na göre yenilenen kira dönemlerinde artış bu oranı aşamıyor; dolayısıyla aralık ayında yenilenecek konut ve iş yeri sözleşmeleri için üst sınır yüzde 31,13 olarak belirlendi.",
+ "Aynı bültene göre tüketici fiyatları kasımda aylık yüzde 1,11, yıllık yüzde 30,08 arttı. Ekimde yıllık enflasyon yüzde 29,77'ydi. Fiyatlar 2025 yılı aralık ayına göre yüzde 28,94 yükseldi.",
+ "Kiranın da içinde yer aldığı konut, su, elektrik, gaz ve diğer yakıtlar grubunda fiyatlar kasımda aylık yüzde 1,39, yıllık yüzde 39,82 arttı. Grup, ana harcama grupları arasında yıllık artışın en yüksek olduğu kalemlerden biri oldu.",
+ "Sınır, taraflarca kararlaştırılabilecek en yüksek oranı gösteriyor; ev sahibi ile kiracı daha düşük bir artış üzerinde anlaşabiliyor. Örneğin aylık 20 bin lira olan bir kira, aralık yenilemesinde en fazla 26 bin 226 liraya çıkabiliyor. Beş yılı dolduran sözleşmelerde ise kira bedeli, hakim tarafından emsal kiralara göre yeniden belirlenebiliyor.",
+ "İzmir'de yeni kiralarda artış hızı ise ülke ortalamasının altında seyrediyor. Merkez Bankası'nın yeni kiracı kira endeksine göre kentte yeni kiracıların ödediği kira ekimde yıllık yüzde 20 artmış, aylık bazda yüzde 1,3 gerilemişti."],
+ faq:[["Aralık 2026 kira artış oranı kaç?","TÜİK'in Kasım 2026 verilerine göre tüketici fiyatlarının 12 aylık ortalama değişimi yüzde 31,13. Aralıkta yenilenen kira sözleşmelerinde artış bu oranı geçemiyor."],["Kasım 2026 enflasyonu kaç oldu?","TÜİK'e göre tüketici fiyatları kasımda aylık yüzde 1,11, yıllık yüzde 30,08 arttı."]],
+ src:["TÜİK Veri Portalı, Tüketici Fiyat Endeksi Kasım 2026","https://veriportali.tuik.gov.tr/tr/press/58299"],d:[]},
+{id:"basmane-cukuru-tmsf-ihalesi",cat:"Projeler",vs:"KAP açıklamaları (Egeplast, Mazhar Zorlu Holding); TMSF satış ilanı; İzmir Büyükşehir Belediyesi açıklaması",date:"2 Aralık 2026",read:"3 dk",sc:"tower",iso:"2026-12-02",imp:8,
+ title:"Basmane Çukuru için TMSF ihalesi yapıldı, sonuç henüz resmen açıklanmadı",
+ spot:"Konak'taki Basmane Çukuru'nu da kapsayan Ege Dünya Ticaret Merkezi, TMSF'nin 2 Aralık'taki ihalesinde 75 milyon dolar muhammen bedelle satışa çıktı. Basında kazananın Folkart Yapı olduğu yazılsa da TMSF resmî sonuç açıklamadı.",
+ pq:"Şirketler KAP'a, TMSF'den ihalenin sonuçlandığına dair resmî bir bildirim almadıklarını bildirdi.",
+ body:["Tasarruf Mevduatı Sigorta Fonu (TMSF), Konak İsmet Kaptan Mahallesi'ndeki ve kamuoyunda Basmane Çukuru olarak bilinen alanı da kapsayan Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü için 2 Aralık'ta İstanbul'da ihale düzenledi. Satış ilanında muhammen bedel 75 milyon ABD doları olarak belirlenmişti.",
+ "İhaleye ilişkin bilgiler basında, tek teklifin Folkart Yapı'dan geldiği ve teklifin muhammen bedelin 100 bin dolar üzerinde olduğu şeklinde yer aldı. Ancak sürece taraf şirketlerle bağlantılı Egeplast ve Mazhar Zorlu Holding, aynı gün Kamuyu Aydınlatma Platformu'na (KAP) yaptıkları açıklamalarda TMSF'nin ihalenin sonuçlandığına dair resmî bir açıklama yapmadığını ve kendilerine bu yönde bilgi ulaşmadığını duyurdu.",
+ "Alanın geleceği, İzmir Büyükşehir Belediyesi ile Güç Yapı ve EGS Gayrimenkul arasında 10 Eylül'de imzalanan protokole bağlı. Belediyenin ekim sonundaki açıklamasına göre yaklaşık 104 bin metrekarelik emsale esas inşaat alanının yüzde 30'u, diğer yapılardan ayrı bağımsız bir belediye hizmet binası olarak yapılacak ve belediye adına tapuya tescil edilecek.",
+ "Süreç tartışmalı ilerliyor. Belediye, alanın tapusunun kendisine dönmesi için açtığı davadan protokolün ardından feragat etmişti; DEM Parti İzmir Milletvekili İbrahim Akın bu kararı ve muhammen bedelin dayanağını Meclis'e taşıdı. İzmir Mimarlar Odası proje ve planlara karşı dava açılacağını açıkladı; CHP İzmir İl Başkanı Utku Gümrükçü de alanda trafiği artıracak bir yüksek yapıya karşı olduklarını söyledi.",
+ "Belediye ise düzenlemeyle onlarca yıldır çözülemeyen sorunun kapanacağını ve kente bağımsız bir hizmet binası kazandırılacağını savunuyor. TMSF'nin ihale sonucunu ve onay sürecini resmî olarak duyurması bekleniyor."],
+ faq:[["Basmane Çukuru ihalesini kim kazandı?","Basında Folkart Yapı'nın tek teklifle kazandığı yazıldı. Ancak 2 Aralık akşamı itibarıyla TMSF resmî sonuç açıklamadı; KAP açıklamalarında da sonuç doğrulanmadı."],["Basmane Çukuru'nda belediyeye ne kalacak?","İzmir Büyükşehir Belediyesi'nin açıklamasına göre yaklaşık 104 bin metrekarelik emsale esas inşaat alanının yüzde 30'u bağımsız bir belediye hizmet binası olarak yapılıp belediye adına tescil edilecek."]],
+ src:["Hibya Haber Ajansı, Egeplast KAP açıklaması","https://hibya.com/egeplasttan-ege-dunya-ticaret-merkezi-ihalesine-iliskin-aciklama-1113303"],d:["Konak"]},
+{id:"toki-izmir-sozlesme-takvimi",cat:"Projeler",vs:"TOKİ satış ve sözleşme duyuruları",date:"1 Aralık 2026",read:"3 dk",sc:"tower",iso:"2026-12-01",imp:9,
+ title:"TOKİ'nin Menemen Doğa projelerinde sözleşmeler 7 Aralık'ta başlıyor",
+ spot:"Kurası 26 Kasım'da çekilen Menemen Doğa Mahallesi'ndeki iki sosyal konut projesinde imzalar 7 Aralık'ta başlayıp 29 Ocak'a kadar sürecek. Kemalpaşa'daki 508 konutun kura tarihi ise 1 Aralık olarak duyuruldu.",
+ pq:"Doğa Mahallesi'ndeki proje için açılan dava sürerken sözleşme takvimi işlemeye devam ediyor.",
+ body:["TOKİ'nin 250 bin sosyal konut kampanyası kapsamında İzmir'de kurası 26 Kasım'da çekilen iki projede sözleşme dönemi başlıyor. Kurumun duyurusuna göre gayrimenkul satış sözleşmeleri 7 Aralık 2026 ile 29 Ocak 2027 arasında, hak sahiplerine belirlenen programa göre Halkbank şubelerinde imzalanacak.",
+ "İki proje de Menemen'in Doğa Mahallesi'nde bulunuyor. İzmir Menemen 1500 adlı projede 1.102'si 2+1, 419'u 3+1 olmak üzere 1.521 konut yer alıyor. İzmir Merkez adıyla duyurulan proje de aynı mahallede, 2 ile 6. etaplar arasındaki konutları kapsıyor. Konutların teslim tarihi henüz açıklanmadı.",
+ "Kemalpaşa'da ise Akalan ve Çambel mahallelerindeki projenin konut belirleme kurası için TOKİ 1 Aralık saat 15.00'i duyurdu. Projede 406'sı 2+1, 102'si 3+1 olmak üzere 508 konut var; sözleşmeler 7–31 Aralık tarihlerinde Halkbank Kemalpaşa Şubesi'nde imzalanacak.",
+ "TOKİ'nin duyurularına göre diğer ilçelerde de sözleşme dönemi sürüyor: Bergama'da 4 Aralık'a, Dikili'de 18 Aralık'a, Aliağa'da 30 Aralık'a kadar imza atılabiliyor. Selçuk'ta sözleşmeler 2–4 Aralık tarihlerinde yapılacak.",
+ "Doğa Mahallesi'ndeki proje yargıya da taşınmış durumda. Bölgedeki köylülerin açtığı davada, davacıların avukatı ve Evrensel'in haberlerine göre İzmir 5. İdare Mahkemesi projenin ÇED olumlu kararı için yürütmeyi durdurma kararı verdi; davacılar alanın sit ve mera niteliğine, deprem ve sel riskine dikkat çekiyor. Davanın 9 Kasım'daki karar duruşmasının sonucu kamuoyuna yansımadı. TOKİ'nin duyurularında davaya ilişkin bir bilgi bulunmuyor ve kurum kura ile sözleşme takvimini sürdürüyor."],
+ faq:[["TOKİ Menemen Doğa konutlarında sözleşme ne zaman?","TOKİ duyurusuna göre sözleşmeler 7 Aralık 2026 ile 29 Ocak 2027 arasında, hak sahiplerine belirlenen programa göre Halkbank şubelerinde imzalanacak."],["TOKİ Kemalpaşa projesinde kaç konut var?","Akalan ve Çambel mahallelerindeki projede 406'sı 2+1, 102'si 3+1 olmak üzere 508 konut bulunuyor; sözleşmeler 7–31 Aralık arasında."]],
+ src:["TOKİ satış duyuruları (İzmir)","https://www.toki.gov.tr/satis/tr/duyurular?CityId=35"],d:["Menemen","Kemalpaşa"]},
+{id:"tapu-guvenli-odeme-basladi",cat:"Mevzuat",vs:"Ticaret Bakanlığı açıklaması; Tapu ve Kadastro Genel Müdürlüğü",date:"1 Aralık 2026",read:"3 dk",sc:"tower",iso:"2026-12-01",imp:8,
+ title:"Tapuda güvenli ödeme dönemi başladı: ilk aşamada kullanım isteğe bağlı",
+ spot:"Konut ve arsa satışlarında bedelin tapu devriyle aynı anda el değiştirmesini sağlayan Güvenli Ödeme Sistemi bugün devreye girdi. Ticaret Bakanlığı, sistemin ilk aşamada zorunlu olmayacağını açıkladı.",
+ pq:"Tapu müdürlüğü, para havuz hesabında bloke edilmeden satışı tamamlamayacak.",
+ body:["Ticaret Bakanlığı, taşınmaz satışlarında kullanılacak Güvenli Ödeme Sistemi'nin 1 Aralık 2026 itibarıyla uygulamaya alındığını duyurdu. Bakanlığa göre sistemin kullanımı ilk aşamada isteğe bağlı olacak; bu sürenin vatandaşların sisteme alışması ve gerekli iyileştirmelerin yapılması için kullanılması planlanıyor. Zorunlu uygulamanın ne zaman başlayacağı açıklamada yer almadı.",
+ "Sistemin amacı, alıcı ile satıcıyı dolandırıcılık ve hırsızlık risklerine karşı korumak ve kayıt dışılığı azaltmak. Tapu işlemi sırasında para transferi yapılacaksa tutar bu sistem üzerinden aktarılıyor. Altyapı, Tapu ve Kadastro Genel Müdürlüğü ile entegratör olarak görevlendirilen Türkiye Odalar ve Borsalar Birliği'nin (TOBB) çalışmasıyla hazırlandı.",
+ "İşleyişte satıcı, satış başvurusunu Web Tapu üzerinden başlatıyor; havuz hesabının tutulacağı bankayı, güvenli ödeme tutarını ve kendi IBAN bilgisini giriyor. Tapu ve Kadastro Genel Müdürlüğü bir referans numarası üretiyor ve bunu taraflara SMS ile gönderiyor. Alıcı bu numarayla bankasının uygulamasından ödemeyi havuz hesabına yapıyor.",
+ "Tutar, mülkiyet devri tamamlanana kadar havuz hesabında bloke ediliyor ve tapu müdürlüğü blokaj bilgisini görmeden satışı sonuçlandırmıyor. Devirden sonra para satıcıya aktarılıyor; satış tapuda gerçekleşmeden iptal edilirse alıcıya iade ediliyor.",
+ "İlk aşamada havuz hesaplarını Ziraat Bankası, VakıfBank ve Halkbank işletiyor. Alıcılar bu üç bankanın yanı sıra Albaraka Türk, İş Bankası, Yapı Kredi, Burgan Bank, QNB Bank, Türk Ekonomi Bankası ve Vakıf Katılım üzerinden ödeme yapabiliyor. Bakanlık, kullanım adımlarını anlatan bir rehberi de internet sitesinde yayımladı."],
+ faq:[["Tapuda güvenli ödeme sistemi zorunlu mu?","Ticaret Bakanlığı'na göre 1 Aralık 2026'da başlayan sistemin kullanımı ilk aşamada isteğe bağlı. Zorunluluk tarihi henüz açıklanmadı."],["Güvenli ödeme sisteminde para ne zaman satıcıya geçiyor?","Tutar tapuda mülkiyet devri tamamlanana kadar havuz hesabında bloke ediliyor, devirden sonra satıcıya aktarılıyor. Satış iptal edilirse alıcıya iade ediliyor."]],
+ src:["Ticaret Bakanlığı","https://ticaret.gov.tr/haberler/tasinmaz-satislarinda-guvenli-odeme-sistemi-1-aralik-2026-tarihinde-uygulamaya-aliniyor"],d:[]},
+{id:"ornekkoy-teslim-takvimi",cat:"Kentsel Dönüşüm",vs:"İzmir Büyükşehir Belediyesi Kentsel Dönüşüm Dairesi açıklaması",date:"30 Kasım 2026",read:"3 dk",sc:"crane",iso:"2026-11-30",imp:9,
+ title:"Örnekköy'de anahtar takvimi açıklandı: aralıktan temmuza her ay bir ada",
+ spot:"Karşıyaka Örnekköy Kentsel Dönüşüm Projesi'nde 1.603 bağımsız bölümün teslimi aralıkta başlıyor. Belediye, 413 birimi yıl sonuna, kalan 1.190'ını Temmuz 2027 sonuna kadar teslim etmeyi hedefliyor.",
+ pq:"Teslimlerin aralıktan itibaren her ay bir adada yapılması planlanıyor.",
+ body:["İzmir Büyükşehir Belediyesi Kentsel Dönüşüm Dairesi Başkanı Önder Çakır, Örnekköy'de 3., 4. ve 5. etaplar için teslim takvimini paylaştı. Buna göre toplam 1.603 bağımsız bölümün 413'ü 2026 sonuna kadar, 1.190'ı ise Temmuz 2027 sonuna kadar hak sahiplerine verilecek.",
+ "Takvimde ilk sırada 5. etaptaki 27059 numaralı ada var; bu adada tapu teslimlerine aralıkta başlanacak. 3. ve 4. etaplardaki 27022 numaralı adanın aralık sonunda, 27021 numaralı adanın ise ocakta teslim edilmesi planlanıyor. Teslimlerin her ay bir ada olacak şekilde sürdürülmesi hedefleniyor.",
+ "Biten binalarda geçici kabul, iskân ve tapu işlemleri sürerken etaplardaki altyapı, yol ve peyzaj çalışmaları da aynı anda yürütülüyor. 3, 4, 5 ve 6. etaplarda toplam yaklaşık 2.900 bağımsız bölüm yapım aşamasında; 1.300 konutluk 6. etapta yıkım çalışmaları devam ediyor. İlk iki etapta 333 bağımsız bölüm daha önce teslim edilmişti.",
+ "Proje teslim gecikmeleri nedeniyle uzun süredir tartışılıyor. Nisan ayında teslim sürecinin başladığı açıklanmış, temmuzda ise 3. ve 4. etap hak sahiplerinden bir grup dairelerini alamadıklarını belirterek şantiye önünde toplanmıştı. Çakır, önceki gecikmelerin giderilmesi için çalışıldığını söyledi.",
+ "Aynı açıklamada belediyenin diğer dönüşüm alanlarına da değinildi: Gaziemir'de 2. etabın ocakta teslime hazır olması, Çiğli'de ise hak sahipleriyle görüşmelerin ardından inşaatın 2027 sonunda başlaması hedefleniyor. Yapımı İZBETON AŞ üstleniyor, danışmanlığı Egeşehir Planlama AŞ yapıyor."],
+ faq:[["Örnekköy'de konutlar ne zaman teslim edilecek?","Belediyenin takvimine göre teslimler Aralık 2026'da başlıyor; 413 birim yıl sonuna, 1.190 birim Temmuz 2027 sonuna kadar teslim edilecek."],["Örnekköy'de ilk hangi ada teslim edilecek?","5. etaptaki 27059 numaralı adada tapu teslimleri aralıkta başlayacak."]],
+ src:["Yeni Asır, İzmir Büyükşehir Belediyesi açıklaması","https://www.yeniasir.com.tr/izmir/2026/11/29/izmir-ornekkoyde-1603-konut-ve-is-yeri-icin-anahtar-teslim-sureci-basliyor"],d:["Karşıyaka","Gaziemir","Çiğli"]},
+{id:"ekim-konut-satislari",cat:"Piyasa",vs:"TÜİK konut satış istatistikleri",date:"17 Kasım 2026",read:"4 dk",sc:"city",iso:"2026-11-17",imp:10,
+ title:"İzmir'de konut satışları ekimde yüzde 24 geriledi, zirvede Menemen var",
+ spot:"Kentte ekim ayında 6 bin 803 konut el değiştirdi. Geçen yılın aynı ayında bu sayı 8 bin 986'ydı. Düşüş hem ilk elde hem ikinci elde görüldü.",
+ pq:"İzmir'de satılan her 10 konuttan yaklaşık 7'si ikinci el.",
+ body:["TÜİK'in açıkladığı ekim verilerine göre İzmir'de konut satışları bir yıl öncesine göre yüzde 24,3 azaldı. Kentte satış sayısı 8 bin 986'dan 6 bin 803'e indi. Eylülde de yıllık yüzde 14,9'luk bir düşüş yaşanmıştı.",
+ "Düşüş her satış türünde var. İlk kez satılan, yani yeni konut satışları yüzde 20,1 azalarak 1.964'e geriledi. İkinci el satışlar ise yüzde 25,9 düşüşle 4.839 oldu.",
+ "Krediyle yapılan, yani ipotekli satışlar yüzde 19 azalarak 1.263'e indi ve toplam içindeki payı yüzde 18,6 oldu. Yabancılara satış 35 konutla sınırlı kaldı.",
+ "İlçe sıralamasında Menemen 855 satışla ilk sırada. Onu 716 ile Buca, 587 ile Karşıyaka, 570 ile Torbalı ve 561 ile Bayraklı izliyor.",
+ "Ticari tarafta ekimde İzmir'de 805 iş yeri satıldı; bu, yıllık yüzde 33,4'lük bir düşüş anlamına geliyor."],
+ note:"Satışların düştüğü dönem alıcı için pazarlık dönemidir. Satıcılar fiyatı ilan sitelerindeki en yüksek rakama göre değil, bölgede gerçekten satılan evlere göre belirlemeli.",
+ faq:[["İzmir'de ekim 2026'da kaç konut satıldı?","TÜİK verilerine göre 6.803 konut satıldı. Bu, geçen yılın aynı ayına göre yüzde 24,3 daha az."],["İzmir'de en çok konut hangi ilçede satıldı?","Ekim 2026'da 855 satışla Menemen ilk sırada yer aldı. Buca ve Karşıyaka onu izledi."]],
+ src:["Yeni Asır, TÜİK verileri","https://www.yeniasir.com.tr/izmir/2026/11/17/izmirde-konut-ve-kirada-ekim-surprizi-hangi-ilcede-kac-konut-satildi-iste-emlak-piyasasinda-son-durum"],d:["Menemen","Buca","Karşıyaka","Torbalı","Bayraklı","Çiğli","Konak","Bornova","Karabağlar"]},
+{id:"tcmb-konut-fiyat-kira",cat:"Piyasa",vs:"TCMB konut fiyat ve yeni kiracı kira endeksleri",date:"17 Kasım 2026",read:"3 dk",sc:"chart",iso:"2026-11-17",imp:8,
+ title:"Merkez Bankası: İzmir'de konut fiyatları ve yeni kiralar ekimde aylık geriledi",
+ spot:"İzmir'de konut fiyatları aylık yüzde 0,6, yeni kiracıların ödediği kira ise yüzde 1,3 düştü. Yıllık artış her ikisinde de İstanbul ve Ankara'nın gerisinde.",
+ pq:"Türkiye genelinde konut fiyatları reel olarak bir yılda yüzde 6,6 geriledi.",
+ body:["Merkez Bankası'nın ekim ayı konut fiyat endeksine göre İzmir'de fiyatlar bir önceki aya göre yüzde 0,6 azaldı. Yıllık artış yüzde 17,9 oldu. Aynı dönemde İstanbul'da yıllık artış yüzde 24,8, Ankara'da yüzde 22,7 olarak ölçüldü.",
+ "Türkiye genelinde konut fiyatları yıllık yüzde 21,1 arttı. Enflasyondan arındırıldığında ise fiyatlar bir yılda yüzde 6,6 geriledi.",
+ "Yeni kiraya verilen konutlarda ödenen kirayı ölçen endekse göre İzmir'de kiralar ekimde aylık yüzde 1,3 düştü, yıllık artış yüzde 20'de kaldı. İstanbul'da yıllık kira artışı yüzde 31, Ankara'da yüzde 26,6 oldu.",
+ "Aylık düşüşler tek başına bir yön değişikliği anlamına gelmiyor; ancak İzmir'de satış ve kira tarafında eş zamanlı bir yavaşlamaya işaret ediyor."],
+ note:"Yeni ev arayan kiracılar için seçenekler artıyor. Ev sahipleri açısından boş kalan ay, yüksek kiradan daha maliyetli olabilir.",
+ faq:[["İzmir'de konut fiyatları ne kadar arttı?","TCMB'ye göre ekim 2026'da İzmir'de konut fiyatları yıllık yüzde 17,9 arttı, aylık bazda ise yüzde 0,6 geriledi."],["İzmir'de kiralar düşüyor mu?","Yeni kiracı kira endeksi ekimde aylık yüzde 1,3 düştü. Yıllık artış yüzde 20."]],
+ src:["Yeni Asır, TCMB verileri","https://www.yeniasir.com.tr/izmir/2026/11/17/izmirde-konut-ve-kirada-ekim-surprizi-hangi-ilcede-kac-konut-satildi-iste-emlak-piyasasinda-son-durum"],d:[]},
+{id:"uzundere-kentsel-donusum",cat:"Kentsel Dönüşüm",vs:"İzmir Büyükşehir Belediyesi",date:"15 Kasım 2026",read:"3 dk",sc:"crane",iso:"2026-11-15",imp:6,
+ title:"Uzundere'de 1.902 konut yükseliyor, ilk ada yıl sonunda teslim edilecek",
+ spot:"Karabağlar'daki Uzundere Kentsel Dönüşüm Projesi'nin 3. ve 4. etaplarında inşaat sürüyor. Proje tamamlandığında hak sahiplerine 4.294 konut teslim edilecek.",
+ pq:"Tüm etaplar bittiğinde 4.294 bağımsız bölüm hak sahiplerine teslim edilecek.",
+ body:["İzmir Büyükşehir Belediyesi'nin yürüttüğü Uzundere Kentsel Dönüşüm ve Gelişim Projesi'nde 1. ve 2. etaplar tamamlandı. 3. ve 4. etaplarda toplam 1.902 bağımsız bölümün inşaatı devam ediyor.",
+ "Takvime göre 3. etabın hak sahiplerine ait ilk adası 2026 sonunda, ikinci adası 2027'nin ilk iki ayında tamamlanacak. 3. etabın tamamı 2027 sonuna kadar bitirilecek. 4. etapta kaba inşaat sürüyor; etabın 2028'de bitmesi hedefleniyor.",
+ "Proje yerinde dönüşüm ve yüzde 100 uzlaşı ilkesiyle yürütülüyor. İnşaatı belediye şirketi İZBETON yapıyor, denetimi Egeşehir AŞ üstleniyor.",
+ "Konutların yanında yol, otopark, park ve sosyal donatı alanları da projeye dahil."],
+ note:"Dönüşüm bölgesinde ya da riskli yapıda konutu olanların hak sahipliği ve kat karşılığı koşullarını süreç başlamadan öğrenmesi önem taşıyor.",
+ faq:[["Uzundere kentsel dönüşüm projesi ne zaman bitecek?","3. etabın 2027 sonunda, 4. etabın 2028'de tamamlanması hedefleniyor."],["Uzundere projesinde kaç konut var?","Tüm etaplar bittiğinde hak sahiplerine 4.294 bağımsız bölüm teslim edilecek."]],
+ src:["Yeni Asır","https://www.yeniasir.com.tr/izmir/2026/11/15/direncli-izmir-icin-donusum-hamlesi"],d:["Karabağlar"]},
+{id:"yeniden-degerleme-2027",cat:"Mevzuat",vs:"Gelir İdaresi; 7566 sayılı Kanun",date:"9 Kasım 2026",read:"3 dk",sc:"doc",iso:"2026-11-09",imp:8,
+ title:"2027 yeniden değerleme oranı yüzde 27,83: tapu ve emlak vergisinde neler değişiyor?",
+ spot:"Maktu vergi, harç ve cezalar 1 Ocak 2027'den itibaren yüzde 27,83 artacak. Tapu satış harcının oranı değişmiyor, emlak vergisi değeri ise kendi kuralına göre artıyor.",
+ pq:"Tapu harcı, emlak vergisi değerinden az olmamak üzere beyan edilen satış bedeli üzerinden hesaplanıyor.",
+ body:["2027'de uygulanacak yeniden değerleme oranı yüzde 27,83 olarak açıklandı. Maktu vergi ve harçlar, pek çok idari para cezası ve kanunlardaki bazı parasal sınırlar 1 Ocak 2027'den itibaren bu oranda artacak.",
+ "Tapu satış harcı gibi oranı sabit olan nispi harçlar ise yeniden değerlemeyle değişmiyor. Alım satımda harç, satış bedeli üzerinden aynı oranla hesaplanmaya devam ediyor.",
+ "Emlak vergisinde ise 7566 sayılı kanunla gelen düzenleme belirleyici. Buna göre bina ve arsa vergi değerleri 2027, 2028 ve 2029'da bir önceki yılın değeri üzerinden yeniden değerleme oranında artırılacak. Önceki düzenlemede bu artış oranın yarısı kadardı.",
+ "Aynı kanunla tapu harcının, emlak vergisi değerinden az olmamak üzere beyan edilen satış bedeli üzerinden hesaplanacağı netleştirildi. Tapuda düşük bedel beyan edildiğinin tespiti halinde uygulanacak vergi cezası da artırıldı."],
+ faq:[["2027 yeniden değerleme oranı kaç?","Yüzde 27,83. Maktu vergi, harç ve cezalar 1 Ocak 2027'den itibaren bu oranda artacak."],["Tapu harcı oranı 2027'de değişiyor mu?","Hayır. Tapu satış harcı nispi bir harç olduğu için oranı yeniden değerlemeyle değişmiyor."]],
+ src:["Kulaçoğlu Hukuk Bürosu; ALOMALİYE 7566 sayılı kanun özeti","https://kulacoglu.av.tr/2027-yeniden-degerleme-orani/"],d:[]},
+{id:"izmir-kira-haritasi",cat:"Kira",vs:"İlan verileri; BETAM–sahibindex (ilan fiyatı, gerçekleşen kira değil)",date:"6 Kasım 2026",read:"3 dk",sc:"coast",iso:"2026-11-06",imp:6,
+ title:"İzmir'in kira haritası: sahil ilçeleriyle iç ilçeler arasında 3 kat fark",
+ spot:"Kentte ortalama kira 25 ile 30 bin lira arasında. Güzelbahçe, Urla, Çeşme ve Narlıdere en pahalı ilçeler arasında yer alırken iç ilçelerde kira yarı yarıya düşüyor.",
+ pq:"Metrekare başına ilan kirası üç yılda yüzde 154 arttı.",
+ body:["İlan verilerine göre İzmir'de 2026 itibarıyla ortalama kira 25 bin ile 30 bin lira bandına çıktı. Bu ortalama, ilçeler arasındaki büyük farkı gizliyor.",
+ "Sahil hattı ve lüks konut projelerinin yoğun olduğu ilçeler listenin başında. Güzelbahçe, Urla, Çeşme ve Narlıdere öne çıkıyor; Güzelbahçe'de kiralar 40 bin ile 65 bin lira arasında değişiyor.",
+ "Listenin diğer ucunda iç ve kırsal ilçeler var. Torbalı ve Aliağa'da kiralar 18 ile 28 bin lira, Ödemiş'te 15 ile 22 bin lira arasında. Kiraz 13 ile 20 bin lira ile kentin en uygun kira bölgesi.",
+ "BETAM verilerine göre İzmir'de metrekare başına ilan kirası Temmuz 2023'te 131 liraydı, Ağustos 2026'da 333 liraya çıktı."],
+ note:"Kira bütçesi sıkışan aileler için ulaşımı güçlenen çevre ilçeler bir orta yol olabilir. Kira, kredi taksitine yaklaştığında satın alma hesabı da yapılmalı.",
+ faq:[["İzmir'de ortalama kira ne kadar?","2026 ilan verilerine göre İzmir'de ortalama kira 25 bin ile 30 bin lira arasında."],["İzmir'in en uygun kira bölgesi neresi?","İlan verilerine göre Kiraz, 13 ile 20 bin lira arası kiralarla en uygun ilçe."]],
+ src:["Yeni Asır, ilan verileri ve BETAM","https://www.yeniasir.com.tr/izmir/2026/11/06/izmirin-kira-haritasi-degisti-iste-en-pahali-ve-en-ucuz-25-ilce-2026-guncel-ilan-verileri"],d:["Torbalı"]},
+{id:"menemen-egesehir-konutlari",cat:"Projeler",vs:"Egeşehir AŞ, İzmir Büyükşehir Belediyesi",date:"5 Kasım 2026",read:"2 dk",sc:"tower",iso:"2026-11-05",imp:6,
+ title:"Menemen'de 3.400 konutluk projede ilk etap betonarme aşamasında",
+ spot:"İzmir Büyükşehir Belediyesi iştiraki Egeşehir'in yürüttüğü Menemen Konutları Projesi'nde 411 konutluk ilk etapta betonarme imalatı sürüyor. Üçüncü etabın ihalesi 20 Kasım'da sonuçlanacak.",
+ pq:"Projenin toplamında 3 bin 400 konut inşa edilmesi planlanıyor.",
+ body:["İzmir Büyükşehir Belediyesi iştiraki Egeşehir AŞ tarafından yürütülen Egeşehir Menemen Konutları Projesi'nde çalışmalar etaplar halinde sürüyor. Toplamda 3 bin 400 konut inşa edilmesi planlanıyor.",
+ "411 bağımsız birimden oluşan ilk etapta betonarme imalatı devam ediyor; kısa süre içinde duvar ve sıva işlerine geçilmesi planlanıyor. İkinci etapta zemin çalışmaları, yani fore kazık ve iksa imalatı sürüyor.",
+ "Üçüncü etabın ihalesinin 20 Kasım 2026'da sonuçlanması, dördüncü etap ihalesinin de yıl sonundan önce yapılması hedefleniyor.",
+ "Menemen, ekim ayında 855 satışla İzmir'de en çok konut satılan ilçe oldu."],
+ faq:[["Menemen Egeşehir konutları kaç konut?","Projede toplam 3 bin 400 konut planlanıyor; ilk etap 411 konuttan oluşuyor."]],
+ src:["Yeni Asır; Yeni Bakış","https://www.yenibakishaber.com/izmirde-3-bin-400-konutluk-projede-calismalar-hizlandi"],d:["Menemen"]},
+{id:"konut-kredisi-kasim",cat:"Kredi",vs:"Banka oranları (Hesapkurdu karşılaştırması)",date:"8 Kasım 2026",read:"2 dk",sc:"key",iso:"2026-11-08",imp:7,
+ title:"Konut kredisinde en düşük oran yüzde 2,87: 1 milyon liranın 10 yıllık taksiti",
+ spot:"Kasım başı karşılaştırmasına göre 1 milyon liralık, 120 ay vadeli konut finansmanında en uygun oran aylık yüzde 2,87 oldu.",
+ pq:"İzmir'de ekimde satılan konutların yalnızca yüzde 18,6'sı krediyle alındı.",
+ body:["Hesapkurdu'nun 5 Kasım tarihli karşılaştırmasına göre 1 milyon liralık konut kredisinde en düşük oranı aylık yüzde 2,87 ile Kuveyt Türk sundu. 120 ay vadede aylık taksit yaklaşık 29.700 lira oluyor.",
+ "Vakıf Katılım aynı tutar ve vadede aylık yüzde 2,94 kâr payı oranıyla ikinci sırada yer aldı. Bu oranla aylık taksit yaklaşık 30.300 lira.",
+ "Oranlar bankadan bankaya ve müşterinin gelir durumuna göre değişiyor; kampanyalar dönemsel olarak güncelleniyor.",
+ "Kredili satışların İzmir'deki toplam satışlar içindeki payı ekimde yüzde 18,6 oldu."],
+ faq:[["1 milyon TL konut kredisinin taksiti ne kadar?","5 Kasım 2026 verilerine göre aylık yüzde 2,87 oranla 120 ay vadede taksit yaklaşık 29.700 lira."]],
+ src:["Hesapkurdu","https://www.hesapkurdu.com/konut-kredisi/h/kira-oder-gibi-konut-kredisi-hesaplama"],d:[]},
+{id:"vyenikonak-yatirim",cat:"Projeler",vs:"Vakıf GYO ve İlk İnşaat açıklaması",date:"2 Ekim 2026",read:"2 dk",sc:"tower",iso:"2026-10-02",imp:5,
+ title:"Konak'ta 12,6 milyar liralık karma proje: 611 bağımsız bölüm",
+ spot:"Vakıf GYO ve İlk İnşaat ortaklığıyla Konak'ta hayata geçirilen VYeniKonak projesi tanıtıldı. Projede ofis, konut ve ticari birimler yer alıyor.",
+ pq:"Projenin Ekim 2029'da tamamlanması planlanıyor.",
+ body:["Vakıf GYO ile İlk İnşaat'ın ortaklığında Konak'ta yürütülen VYeniKonak projesi düzenlenen lansmanla tanıtıldı. Projenin yatırım büyüklüğü 12,6 milyar lira olarak açıklandı.",
+ "Yaklaşık 17.703 metrekarelik arsa üzerinde yükselecek projede 386 ofis, 174 konut ve 51 ticari birim olmak üzere toplam 611 bağımsız bölüm bulunuyor.",
+ "İnşaata 13 Mart 2026'da başlandı; tamamlanmanın Ekim 2029'da olması planlanıyor.",
+ "Satışlarda yüzde 5 peşinatla 36 aya, yüzde 20 peşinatla 48 aya varan taksit seçenekleri sunuluyor."],
+ faq:[["VYeniKonak projesinde kaç bağımsız bölüm var?","386 ofis, 174 konut ve 51 ticari birim olmak üzere 611 bağımsız bölüm."]],
+ src:["Ekonomim; Yeni Şafak","https://www.ekonomim.com/ekonomi/vyenikonak-izmirde-126-milyar-tl-yatirimla-hayata-geciriliyor-haberi-922037"],d:["Konak"]},
+{id:"konut-enflasyon-eylul",cat:"Piyasa",vs:"TCMB konut fiyat endeksi; TÜİK enflasyon",date:"Ekim 2026",read:"2 dk",sc:"chart",iso:"2026-10-15",imp:5,
+ title:"İzmir'de konut fiyatları enflasyonun gerisinde kaldı",
+ spot:"Eylülde İzmir'de konut fiyatları yıllık yüzde 21 arttı, aynı dönemde enflasyon yüzde 29,7 oldu. Kira getirisinde İzmir ilk 10 il arasına giremedi.",
+ pq:"Konut fiyatı artışı, enflasyonun yaklaşık 9 puan altında kaldı.",
+ body:["Merkez Bankası'nın eylül verilerine göre İzmir'de konut fiyatları yıllık yüzde 21 yükseldi. Türkiye genelinde artış yüzde 22,3 oldu. Aynı dönemde yıllık enflasyonun yüzde 29,7 olması, artışın reel olarak eridiği anlamına geliyor.",
+ "Kira getirisi sıralamasında İzmir ilk 10'da yer almadı. Listenin başında Hakkâri, Şanlıurfa ve Muş gibi konut fiyatlarının görece düşük olduğu iller öne çıktı.",
+ "Üç büyükşehir arasında yıllık fiyat artışının en hızlı olduğu il yüzde 26,8 ile İstanbul oldu; Ankara'da artış yüzde 22'de kaldı."],
+ note:"Oturmak amacıyla ev arayanlar açısından reel fiyatların gerilediği dönemler görece makul alım dönemleri olabilir.",
+ faq:[["İzmir'de konut enflasyonu yeniyor mu?","Eylül 2026'da İzmir'de konut fiyatları yıllık yüzde 21 arttı, enflasyon ise yüzde 29,7 oldu."]],
+ src:["Yeni Bakış","https://www.yenibakishaber.com/konut-yatiriminda-izmire-soguk-dus-ilk-10a-giremedi"],d:[]},
+{id:"sahibindex-agustos",cat:"Piyasa",vs:"sahibindex (sahibinden.com–BETAM; ilan fiyatı)",date:"23 Eylül 2026",read:"2 dk",sc:"chart",iso:"2026-09-23",imp:4,
+ title:"İlan verisi: İzmir'de satılık konutun metrekaresi 53 bin lirayı aştı",
+ spot:"sahibindex Ağustos 2026 raporuna göre İzmir'de ortalama satılık konut ilan fiyatı metrekare başına 53.750 lira oldu. Reel fiyatlar ise bir yılda yüzde 9,8 geriledi.",
+ pq:"Reel fiyat düşüşü üç büyükşehir içinde en çok İzmir'de yaşandı.",
+ body:["sahibinden.com ile BETAM'ın hazırladığı Ağustos 2026 raporuna göre İzmir'de ortalama satılık konut ilan metrekare fiyatı 53.750 lira olarak hesaplandı. Bu rakam İstanbul'da 66.228, Ankara'da 39.636, Türkiye genelinde 45.792 lira.",
+ "Enflasyondan arındırılmış fiyatlar ise bir yıl öncesine göre İzmir'de yüzde 9,8, İstanbul'da yüzde 5,2, Ankara'da yüzde 2,9 düştü.",
+ "Konut talep endeksi ağustosta bir önceki aya göre yüzde 11,5 artarken geçen yılın aynı ayına göre yüzde 7,5 azaldı.",
+ "Aynı rapora göre İzmir'de kiralık konut ilanlarında ortalama metrekare fiyatı 327 lira civarında."],
+ faq:[["İzmir'de satılık konutun metrekaresi kaç lira?","sahibindex Ağustos 2026 verisine göre ilanlarda ortalama 53.750 lira."]],
+ src:["Foreks; sahibindex raporu","https://www.foreks.com/haber/detay/6ab3ba0e867705495594a6dc/FRKS/tr/sahibindex-kiralik-ve-satilik-konut-piyasasi-gorunumu-reel-fiyatlarda-dusus-surdu-23-09-26/"],d:[]},
+{id:"ornekkoy-teslim",cat:"Kentsel Dönüşüm",vs:"İzmir Büyükşehir Belediyesi",date:"18 Temmuz 2026",read:"3 dk",sc:"crane",iso:"2026-07-18",imp:4,
+ title:"Örnekköy'de hak sahipleri teslim gecikmesine tepki gösterdi",
+ spot:"Karşıyaka Örnekköy Kentsel Dönüşüm Projesi'nde 3. ve 4. etap hak sahipleri, dairelerinin teslim edilmediğini belirterek şantiye önünde toplandı.",
+ pq:"Nisan ayında 1.603 bağımsız birimin teslim sürecine girdiği açıklanmıştı.",
+ body:["İzmir Büyükşehir Belediyesi'nin yürüttüğü Karşıyaka Örnekköy Kentsel Dönüşüm Projesi'nde Nisan 2026'da 3., 4. ve 5. etaplardaki toplam 1.603 bağımsız birimin teslim sürecine girdiği açıklanmıştı. Proje kapsamında 1. ve 2. etaplarda 333 bağımsız birim daha önce teslim edilmişti.",
+ "Temmuz ayında ise 3. ve 4. etaplarda hak sahibi olan bir grup vatandaş, dairelerinin vadedilen sürede teslim edilmediğini belirterek şantiye alanı önünde bir araya geldi.",
+ "Belediye yetkilileri nisan ayındaki açıklamalarında teslimlerin etap etap yapılacağını bildirmişti. Proje, yerinde dönüşüm ve yüzde 100 uzlaşı ilkesiyle yürütülüyor."],
+ faq:[["Örnekköy kentsel dönüşümde kaç konut teslim ediliyor?","Nisan 2026 açıklamasına göre 3., 4. ve 5. etaplarda 1.603 bağımsız birim teslim sürecine girdi."]],
+ src:["Hürriyet; Yeni Asır","https://www.yeniasir.com.tr/izmir/2026/07/18/izmirde-kentsel-donusum-isyani-anahtarlar-var-daireler-yok"],d:["Karşıyaka"]},
+{id:"buca-metrosu",cat:"Ulaşım",vs:"İzmir Büyükşehir Belediyesi",date:"29 Nisan 2026",read:"3 dk",sc:"metro",iso:"2026-04-29",imp:5,
+ title:"Buca Metrosu'nda hedef 2028: tünellerde yüzde 67 ilerleme",
+ spot:"İzmir Büyükşehir Belediyesi'nin öz kaynaklarıyla yaptığı 765 milyon euroluk Buca Metrosu'nda genel ilerleme yüzde 45'e ulaştı. Muhalefet ise çalışmaların aksadığını savunuyor.",
+ pq:"Hat tamamlandığında günde 400 bin yolcu taşıması planlanıyor.",
+ body:["İzmir Büyükşehir Belediyesi'nin açıklamasına göre Buca Metrosu'nda tünel kazılarında yüzde 67, projenin genelinde yüzde 45 ilerleme sağlandı. Hattın, araç alımının ardından 2028'de hizmete girmesi hedefleniyor.",
+ "Tamamlandığında 17,8 kilometre uzunluğunda ve 14 istasyonlu olacak hattın günde 400 bin yolcu taşıması planlanıyor. Çamlıkule'den Fuar İzmir'e uzanan yaklaşık 4,5 kilometrelik uzatma için bakanlık onayı alındı.",
+ "Projeye ilişkin tartışma da sürüyor. AK Parti İzmir Büyükşehir Belediye Meclis üyesi Nail Kocabaş, şantiyede çalışmaların durma noktasına geldiğini öne sürdü. Belediye ise yaptığı açıklamada projenin devam ettiğini ve tamamlanacağını bildirdi.",
+ "Metro hattı Buca ve çevresindeki konut talebi açısından yakından izleniyor; Buca ekimde 716 satışla İzmir'de en çok konut satılan ikinci ilçe oldu."],
+ faq:[["Buca Metrosu ne zaman açılacak?","Belediyenin açıklamasına göre hattın 2028'de hizmete girmesi hedefleniyor."],["Buca Metrosu kaç istasyon?","Tamamlandığında 17,8 kilometre ve 14 istasyondan oluşacak."]],
+ src:["Karar; BirGün; Yeni Asır","https://www.karar.com/sehir-haberleri/buca-metrosunda-2028-hedefi-icin-calismalar-suruyor-2045165"],d:["Buca"]}
+];
+const AGENDA=[["7 Ara","TOKİ Menemen Doğa ve Kemalpaşa projelerinde sözleşmeler başlıyor"],["9 Ara","TOKİ Karabağlar 750 konutluk projede sözleşme döneminin son günü"],["10 Ara","TCMB Para Politikası Kurulu faiz kararı (yılın son toplantısı)"],["Aralık","Örnekköy 27059 adasında tapu teslimleri başlıyor (hedef)"],["Aralık","TÜİK kasım konut satışları; TCMB kasım konut fiyat ve kira endeksleri"],["31 Ara","Uzundere 3. etap ilk ada teslimi (hedef)"]];
+/* DATA-END */
+const ST=!!window.SITE_STATIC,PG=window.SITE_PAGE||"";const L=id=>ST?"/haber/"+id+"/":"#"+id,KL=ST?"/kaynaklar/":"#kaynaklar";const nav=id=>{if(ST)location.href=L(id);else location.hash=id;};const home0=()=>{if(ST)location.href="/";else location.hash="";};
+A.sort((a,b)=>b.iso.localeCompare(a.iso)||b.imp-a.imp);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("tr-TR");
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const PAL={city:["#ffd7a3","#ff8f5e","#2d5f96"],chart:["#2b2f36","#3a4049","#d4261c"],crane:["#f2e6d6","#e0b48a","#4f5d6b"],coast:["#cfe7f7","#93c6ea","#2a6aa8"],key:["#30343b","#454b54","#f2b84b"],tower:["#dfe9f2","#b8cde0","#2f3b49"],metro:["#ececea","#d6d4cf","#d4261c"],doc:["#efe9df","#ddd2c1","#1f2328"]};
+const scene=(k,id,big)=>{seed=id.length*97+k.length*13+(big?7:0);const p=PAL[k];const g=`g${id}${big?"b":""}`;
+ let s=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="800" height="500" fill="url(#${g})"/>`;
+ if(k==="chart"){for(let i=0;i<9;i++){const h=70+i*30+rnd()*30;s+=`<rect x="${60+i*78}" y="${450-h}" width="52" height="${h}" fill="${i===8?p[2]:"#8a919b"}" opacity="${.5+i*.05}"/>`;}s+=`<path d="M40 380 C200 350 300 290 420 260 S640 170 760 110" stroke="#fff" stroke-width="5" fill="none"/><circle cx="760" cy="110" r="12" fill="${p[2]}"/>`;}
+ else if(k==="key"){s+=`<circle cx="580" cy="230" r="130" fill="${p[2]}" opacity=".14"/><g transform="translate(160 280) rotate(-18) scale(.72)"><circle r="78" fill="none" stroke="${p[2]}" stroke-width="30"/><rect x="66" y="-15" width="290" height="30" rx="6" fill="${p[2]}"/><rect x="290" y="12" width="26" height="54" fill="${p[2]}"/><rect x="236" y="12" width="26" height="40" fill="${p[2]}"/></g><text x="590" y="270" font-family="Newsreader,serif" font-weight="700" font-size="104" fill="#fff" text-anchor="middle">%2,87</text>`;}
+ else if(k==="crane"){for(let i=0;i<6;i++){const x=70+i*112,h=130+rnd()*170;s+=`<rect x="${x}" y="${450-h}" width="88" height="${h}" fill="${p[2]}" opacity=".8"/>`;for(let r=0;r<h/34-1;r++)for(let c=0;c<3;c++)s+=`<rect x="${x+11+c*26}" y="${462-h+r*34}" width="14" height="18" fill="#fff3df" opacity=".75"/>`;}s+=`<g stroke="#d4261c" stroke-width="10" fill="none"><path d="M620 450 V80 M520 100 H770 M620 80 L710 100"/></g><path d="M740 100 V190" stroke="#d4261c" stroke-width="3"/><rect x="722" y="190" width="36" height="26" fill="#d4261c"/><rect y="450" width="800" height="50" fill="${p[2]}"/>`;}
+ else if(k==="tower"){for(let i=0;i<5;i++){const x=60+i*150+rnd()*20,w=90+rnd()*30,h=160+rnd()*230;s+=`<rect x="${x}" y="${470-h}" width="${w}" height="${h}" fill="${p[2]}" opacity="${.55+i*.08}"/><rect x="${x}" y="${470-h}" width="${w*.35}" height="${h}" fill="#fff" opacity=".12"/>`;for(let r=0;r<h/26-1;r++)s+=`<rect x="${x+8}" y="${480-h+r*26}" width="${w-16}" height="4" fill="#fff" opacity=".25"/>`;}s+=`<rect y="470" width="800" height="30" fill="${p[2]}"/>`;}
+ else if(k==="metro"){s+=`<path d="M0 500 L330 230 H470 L800 500Z" fill="#8f8c86"/><path d="M380 230 L180 500 M420 230 L620 500" stroke="#55524d" stroke-width="8"/><ellipse cx="400" cy="230" rx="200" ry="150" fill="none" stroke="#5f5c57" stroke-width="40"/><g transform="translate(300 250)"><rect width="200" height="150" rx="40" fill="#f4f4f2"/><rect x="24" y="30" width="152" height="54" rx="10" fill="#1f2328"/><rect y="104" width="200" height="14" fill="${p[2]}"/><circle cx="40" cy="132" r="10" fill="#ffe7a8"/><circle cx="160" cy="132" r="10" fill="#ffe7a8"/></g>`;}
+ else if(k==="doc"){s+=`<g transform="rotate(-6 400 250)"><rect x="230" y="70" width="340" height="400" fill="#fff"/>${Array.from({length:11},(_,i)=>`<rect x="270" y="${130+i*26}" width="${i%4===3?160:260}" height="8" fill="#c9c3b8"/>`).join("")}<rect x="270" y="96" width="180" height="16" fill="${p[2]}"/></g><g transform="translate(560 330) rotate(-14)"><circle r="78" fill="none" stroke="#d4261c" stroke-width="8"/><circle r="62" fill="none" stroke="#d4261c" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="30" fill="#d4261c">%27,83</text></g>`;}
+ else{const coast=k==="coast";s+=`<circle cx="${coast?620:580}" cy="${coast?130:300}" r="${coast?60:72}" fill="#fff4d6" opacity=".9"/>`;
+  s+=`<path d="M0 330 C160 280 320 300 480 290 C600 280 720 298 800 292 V360 H0Z" fill="${coast?"#8fb79c":"#d48b8b"}" opacity=".85"/>`;
+  if(!coast){let x=0;while(x<800){const w=16+rnd()*30,h=12+rnd()*80;s+=`<rect x="${x.toFixed(0)}" y="${(350-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#8a5a6e"/>`;x+=w+3;}}
+  else{for(let i=0;i<14;i++){const x=40+i*56+rnd()*20,h=30+rnd()*40;s+=`<rect x="${x}" y="${330-h}" width="40" height="${h}" fill="#fff"/><path d="M${x-4} ${330-h} L${x+20} ${316-h} L${x+44} ${330-h}Z" fill="#d9734f"/>`;}}
+  s+=`<rect y="348" width="800" height="152" fill="${p[2]}"/>`;for(let i=0;i<18;i++)s+=`<rect x="${(rnd()*800).toFixed(0)}" y="${(360+rnd()*130).toFixed(0)}" width="${(30+rnd()*80).toFixed(0)}" height="3" rx="1.5" fill="#fff" opacity=".35"/>`;}
+ return s+`</svg>`;};
+const gulf=()=>{seed=5;let city="",x=0;while(x<1600){const w=14+rnd()*28,h=12+rnd()*(x>500&&x<1200?70:34);city+=`<rect x="${x.toFixed(0)}" y="${(556-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;x+=w+3+rnd()*5;}
+ let sh="";for(let i=0;i<40;i++)sh+=`<rect x="${(rnd()*1600).toFixed(0)}" y="${(575+rnd()*300).toFixed(0)}" width="${(30+rnd()*110).toFixed(0)}" height="3" rx="1.5" style="animation-delay:${(rnd()*4).toFixed(2)}s"/>`;
+ let palm="";for(let i=0;i<7;i++){const px=1230+i*56+rnd()*16,ph=170+rnd()*60;palm+=`<path d="M${px} 900 C${px+6} ${900-ph/2} ${px-8} ${900-ph*.8} ${px+4} ${900-ph}" stroke="#2a1b2b" stroke-width="9" fill="none"/>`;for(let f=0;f<6;f++){const r=(f*60+rnd()*20)*Math.PI/180;palm+=`<path d="M${px+4} ${900-ph} q${(Math.cos(r)*50).toFixed(0)} ${(-30+Math.sin(r)*20).toFixed(0)} ${(Math.cos(r)*90).toFixed(0)} ${(Math.sin(r)*40+20).toFixed(0)}" stroke="#2a1b2b" stroke-width="7" fill="none" stroke-linecap="round"/>`;}}
+ return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf9a"/><stop offset=".45" stop-color="#ff9466"/><stop offset=".62" stop-color="#e86a6a"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0796f"/><stop offset=".25" stop-color="#3d5f9e"/><stop offset="1" stop-color="#0a2c55"/></linearGradient><radialGradient id="hsun"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1600" height="900" fill="url(#hs)"/><circle cx="560" cy="470" r="240" fill="url(#hsun)"/><circle cx="560" cy="480" r="66" fill="#fff4d2"/>
+ <path d="M500 520 C700 430 860 450 1000 480 C1150 420 1320 440 1600 470 V560 H500Z" fill="#c9747f" opacity=".6"/>
+ <path d="M300 540 C520 490 720 500 900 512 C1100 480 1350 494 1600 500 V560 H300Z" fill="#a85b72"/>
+ <g fill="#7d4462">${city}</g><rect y="556" width="1600" height="344" fill="url(#hw)"/>
+ <path d="M520 560 h80 l-20 340 h-40z" fill="#ffe0b0" opacity=".25"/><g class="shim" fill="#ffe7c7">${sh}</g>
+ <g class="vap"><g transform="translate(1520 600)"><path d="M0 0 H170 L154 22 H12Z" fill="#f4f6f8"/><rect x="26" y="-22" width="108" height="22" fill="#f4f6f8"/><rect x="34" y="-16" width="92" height="8" fill="#22384f"/><rect x="74" y="-46" width="16" height="24" fill="#e33b2e"/></g></g>
+ <path d="M960 800 C1200 770 1400 770 1600 760 V900 H960Z" fill="#2a1b2b"/>
+ <g transform="translate(1110 10)" fill="#2a1b2b"><rect x="0" y="600" width="44" height="190"/><rect x="-10" y="590" width="64" height="16"/><rect x="4" y="520" width="36" height="72"/><circle cx="22" cy="556" r="13" fill="#ffd9a0"/><path d="M-2 520 H46 L22 470Z"/><rect x="20" y="452" width="4" height="20"/></g>${palm}</svg>`;};
+const meta=a=>`<div class="meta"><span class="c">${esc(a.cat)}</span><span>${esc(a.date)}</span><span>${esc(a.read)} okuma</span></div>`;
+const mini=a=>`<a class="mini" href="${L(a.id)}"><span class="thumb">${scene(a.sc,a.id)}</span><div>${meta(a)}<h3>${esc(a.title)}</h3></div></a>`;
+const card=a=>`<a class="card" href="${L(a.id)}"><span class="thumb">${scene(a.sc,a.id)}</span>${meta(a)}<h3>${esc(a.title)}</h3><p>${esc(a.spot)}</p></a>`;
+const row=a=>`<a class="row" href="${L(a.id)}"><span class="thumb">${scene(a.sc,a.id)}</span><div>${meta(a)}<h3>${esc(a.title)}</h3></div></a>`;
+let cat="Manşet";
+const drawCats=()=>{$("cats").innerHTML=CATS.map(c=>`<button class="cat" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");};
+$("fcats").innerHTML=CATS.slice(1).map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join(" · ");
+$("track").innerHTML=[...A,...A].map(a=>`<a href="${L(a.id)}">${esc(a.title)}</a>`).join("");
+const rail=()=>`<aside class="rail">
+<div class="spon"><div class="lab">Destekçimiz</div><h2>Asisst Gayrimenkul &amp; İnşaat</h2><p>İzmir Emlak Gündemi, Asisst Gayrimenkul &amp; İnşaat katkılarıyla yayınlanır. Haber içerikleri destekçiden bağımsız hazırlanır.</p><div>İzmir'in tüm ilçelerinde gayrimenkul, inşaat ve tadilat<br>Karşıyaka, İzmir · 0553 363 16 57</div></div>
+<div class="box"><h2>Öne çıkanlar</h2><ol class="top5">${[...A].sort((a,b)=>b.imp-a.imp||b.iso.localeCompare(a.iso)).slice(0,5).map(a=>`<li data-id="${a.id}">${esc(a.title)}</li>`).join("")}</ol></div>
+<div class="box"><h2>Takvim</h2><ul class="agenda">${AGENDA.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></div>
+<div class="box"><h2>Kredi taksit hesabı</h2><div class="calc">
+<label for="amt">Kredi tutarı (TL)</label><input type="number" id="amt" value="1000000" min="100000" step="50000" inputmode="numeric">
+<label for="rate">Aylık faiz: <span id="rv">%2,87</span></label><input type="range" id="rate" min="1.5" max="4" step="0.01" value="2.87">
+<label for="term">Vade: <span id="tv">120 ay</span></label><input type="range" id="term" min="12" max="120" step="12" value="120">
+<div class="res"><div class="lab">Aylık taksit</div><div class="big" id="pay">—</div><small id="tot"></small></div></div></div>
+</aside>`;
+const desk=()=>`<section class="desk band"><div class="wrap">
+<div class="sh"><h2>Veri masası</h2><span class="lab">TÜİK ve TCMB, Ekim 2026</span></div>
+<div class="duo"><div class="panel"><div><h3>Ekimde ilçe ilçe konut satışı</h3><div class="lab">Bir ilçeye dokunun; rakam ve ilgili haber açılır.</div></div>
+<svg id="map" viewBox="150 14 450 396" role="img" aria-label="İzmir Körfezi çevresinde ilçelere göre konut satışı"></svg><div class="rinfo" id="rinfo" aria-live="polite"></div></div>
+<div class="panel"><div><div class="lab">Üç büyükşehir, yıllık değişim</div><h3 id="tt"></h3></div>
+<div class="tabs" role="group" aria-label="Gösterge"><button class="tab" data-k="fiyat">Konut fiyatı</button><button class="tab" data-k="kira">Yeni kira</button></div><div id="cmp"></div>
+<div class="tf"><div><b>6.803</b><span>Ekim satışı, −%24,3</span></div><div><b>1.964</b><span>İlk el, −%20,1</span></div><div><b>4.839</b><span>İkinci el, −%25,9</span></div><div><b>%18,6</b><span>Kredili satış payı</span></div></div>
+<div class="lab">Kaynak: TCMB konut fiyat endeksi ve yeni kiracı kira endeksi; TÜİK konut satış istatistikleri.</div></div></div>
+</div></section>`;
+const home=()=>{const lead=A.find(a=>a.mans)||A[0],rest=A.filter(a=>a!==lead),side=rest.slice(0,4),latest=rest.slice(4,10),secs=CATS.slice(1).map(c=>[c,A.filter(a=>a.cat===c).slice(0,3)]).filter(x=>x[1].length);
+ $("main").innerHTML=`<section class="wrap front"><a class="photo" href="${L(lead.id)}">${gulf()}<div class="cap"><span class="kick">${esc(lead.cat)}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.spot)}</p></div></a><div class="side">${side.map(mini).join("")}</div></section>
+ <section class="wrap band" style="padding-top:8px"><div class="main"><div><div class="sh"><h2>Son haberler</h2><span class="lab">${A.length} haber</span></div><div class="grid">${latest.map(card).join("")}</div></div>${rail()}</div></section>
+ ${desk()}
+ <section class="wrap band"><div class="secs">${secs.map(([c,l])=>`<div><div class="sh"><h2>${esc(c)}</h2><button data-c="${esc(c)}">Tümü →</button></div>${l.map(row).join("")}</div>`).join("")}</div></section>`;
+ wire();};
+const section=()=>{const L=A.filter(a=>a.cat===cat);
+ $("main").innerHTML=`<section class="wrap band"><div class="main"><div><div class="sh"><h2>${esc(cat)}</h2><span class="lab">${L.length} haber</span></div>${L.length?`<div class="grid">${L.map(card).join("")}</div>`:`<p class="empty">Bu bölümde henüz haber yok.</p>`}</div>${rail()}</div></section>`;
+ wire();};
+const draw=()=>{drawCats();cat==="Manşet"?home():section();};
+const mx=Math.max(...DIST.map(d=>d[1]));
+const pick=i=>{const d=DIST[i];document.querySelectorAll(".dot").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));const rank=[...DIST].sort((a,b)=>b[1]-a[1]).findIndex(x=>x[0]===d[0])+1;const rel=A.find(a=>a.d.includes(d[0])&&!a.mans)||A.find(a=>a.mans)||A[0];
+ $("rinfo").innerHTML=`<div class="n">${fmt(d[1])}</div><b>${esc(d[0])} · ${rank}. sırada</b><span>Ekim 2026'da satılan konut. <a href="${L(rel.id)}">İlgili haber</a></span>`;};
+const drawCmp=k=>{const c=CMP[k];$("tt").textContent=c.t;const m=Math.max(...c.r.map(x=>x[1]));$("cmp").innerHTML=c.r.map(x=>`<div class="cmp${x[0]==="İzmir"?" iz":""}"><span>${esc(x[0])}</span><i style="width:${(x[1]/m*100).toFixed(1)}%"></i><span class="v">%${String(x[1]).replace(".",",")}</span></div>`).join("");document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));};
+const calc=()=>{const P=Math.max(0,+$("amt").value||0),r=+$("rate").value/100,n=+$("term").value;$("rv").textContent="%"+(+$("rate").value).toFixed(2).replace(".",",");$("tv").textContent=n+" ay";
+ if(!P){$("pay").textContent="—";$("tot").textContent="Kredi tutarı girin.";return;}const m=P*r/(1-(1+r)**-n);$("pay").textContent=fmt(m)+" TL";$("tot").textContent=`Toplam geri ödeme ${fmt(m*n)} TL. Vergi ve masraflar hariç, yaklaşık hesaptır.`;};
+const wire=()=>{
+ ["amt","rate","term"].forEach(id=>$(id).addEventListener("input",calc));calc();
+ const map=$("map");
+ if(map){map.innerHTML=`<path d="M0 168 C120 176 220 190 300 202 C360 210 404 212 430 218 C406 232 350 236 300 234 C200 238 100 250 0 270Z" fill="#9cc6e8" opacity=".55"/><text x="168" y="230" font-family="Newsreader,serif" font-size="22" font-style="italic" fill="#2d6aa3">İzmir Körfezi</text>`+
+  DIST.map((d,i)=>{const r=+(8+Math.sqrt(d[1]/mx)*26).toFixed(1),k=d[4],tx=k==="r"?d[2]+r+8:k==="l"?d[2]-r-8:d[2],ty=k==="t"?d[3]-r-8:k==="b"?d[3]+r+18:d[3]+5,an=k==="r"?"start":k==="l"?"end":"middle";
+  return `<g class="dot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(d[0])}: ${d[1]} konut"><circle cx="${d[2]}" cy="${d[3]}" r="${(r*1.45).toFixed(1)}" fill="#1a1d21" opacity=".05"/><circle class="m" cx="${d[2]}" cy="${d[3]}" r="${r}" fill="#8995a3"/><text x="${d[2]}" y="${d[3]+5}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="13" font-weight="700" fill="#fff">${d[1]}</text><text x="${tx}" y="${ty}" text-anchor="${an}" font-family="Inter Tight,sans-serif" font-size="14" font-weight="600" fill="#1a1d21" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${esc(d[0])}</text></g>`}).join("");
+  map.addEventListener("click",e=>{const g=e.target.closest(".dot");if(g)pick(+g.dataset.i);});
+  map.addEventListener("keydown",e=>{const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.i);}});
+  pick(0);document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)drawCmp(b.dataset.k);};drawCmp("fiyat");}
+};
+document.addEventListener("click",e=>{const li=e.target.closest(".top5 li");if(li){nav(li.dataset.id);return;}const b=e.target.closest("[data-c]");if(b&&!b.classList.contains("cat")){go(b.dataset.c);}});
+const go=c=>{if(ST&&PG){location.href="/#bolum-"+encodeURIComponent(c);return;}cat=c;draw();if(!ST&&location.hash&&location.hash!=="#")location.hash="";window.scrollTo(0,0);};
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(b)go(b.dataset.c);};
+$("home").onclick=e=>{e.preventDefault();if(ST&&PG)location.href="/";else go("Manşet");};
+const R=$("reader");
+const open=a=>{const rel=A.filter(x=>x.id!==a.id&&x.cat===a.cat).concat(A.filter(x=>x.id!==a.id&&x.cat!==a.cat)).slice(0,3);const b=a.body.map(p=>`<p>${esc(p)}</p>`);b.splice(2,0,`<blockquote class="pq">${esc(a.pq)}</blockquote>`);
+ $("art").innerHTML=`${meta(a)}<h1>${esc(a.title)}</h1><p class="spot">${esc(a.spot)}</p><figure style="margin:0"><div class="hero-i">${scene(a.sc,a.id,1)}</div><figcaption>İllüstrasyon: İzmir Emlak Gündemi</figcaption></figure><div class="body">${b.join("")}</div>
+ ${a.note?`<aside class="note"><b>Uzman görüşü · Ersin Suer, gayrimenkul danışmanı</b><p>${esc(a.note)}</p><small>${DRAFT}</small></aside>`:""}
+ <section class="faq"><h2>Sık sorulan sorular</h2>${a.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</section>
+ <p class="srcl">${a.vs?`Veri kaynağı: <b>${esc(a.vs)}</b><br>`:""}Haber kaynağı: <a href="${esc(a.src[1])}">${esc(a.src[0])}</a> · <a href="${KL}">Kaynaklarımız ve yayın ilkelerimiz</a></p>
+ <div class="sh" style="margin-top:40px"><h2>İlgili haberler</h2></div>${rel.map(mini).join("")}`;
+ document.title=a.title+" | İzmir Emlak Gündemi";R.classList.add("open");R.scrollTop=0;document.body.style.overflow="hidden";$("pbar").style.width="0";};
+const ROWS=(t)=>`<div class="scroll"><table><thead><tr><th>Kaynak</th><th>Ne için kullanıyoruz</th></tr></thead><tbody>${t.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`;
+const POL_RES=[["TÜİK","Aylık konut satışları: İzmir ve ilçeler, ilk el, ikinci el, ipotekli, yabancıya satış"],["TCMB (EVDS)","Konut fiyat endeksi, yeni kiracı kira endeksi, politika faizi, ortalama konut kredisi faizi"],["Resmî Gazete","Tapu harcı, emlak vergisi, kira ve imar düzenlemeleri"],["Çevre, Şehircilik ve İklim Değişikliği Bakanlığı","Kentsel dönüşüm kararları, riskli alanlar, destek programları"],["TOKİ","İzmir'deki sosyal konut projeleri, ihale, kura ve teslim tarihleri"],["Tapu ve Kadastro Genel Müdürlüğü","Tapu işlemleri ve yeni uygulamalar"],["Gelir İdaresi / Hazine","Yeniden değerleme oranı, harç ve vergi tutarları"],["İzmir Büyükşehir Belediyesi","Meclis kararları, imar planları, kentsel dönüşüm, metro ve ulaşım projeleri"],["İZBETON, Egeşehir, İzmir Metro","Proje ilerlemeleri ve teslim tarihleri"],["İlçe belediyeleri","İlçe ölçeğinde imar ve dönüşüm kararları"],["KAP","İzmir'de proje yapan GYO'ların resmî açıklamaları"],["İzmir Ticaret Odası (İZTO)","Sektör raporları ve açıklamaları"]];
+const POL_PRI=[["sahibindex (sahibinden.com–BETAM)","İlan bazlı metrekare fiyatı, kira, talep endeksi"],["Endeksa","İlçe ve mahalle bazında fiyat ve kira verisi"],["Bankaların kampanya sayfaları","Güncel konut kredisi oranları"],["Hesapkurdu","Bankalar arası kredi karşılaştırması"],["GYODER","Sektör göstergeleri"]];
+const policy=()=>{$("art").innerHTML=`<div class="meta"><span class="c">Künye</span></div><h1>Kaynaklarımız ve yayın ilkelerimiz</h1><p class="spot">İzmir Emlak Gündemi'nde rakamlar yalnızca resmî kurumlardan doğrulanır. Basın, gelişmeleri fark etmek ve bağlam için izlenir. Haberler özgün olarak yazılır ve destekçimiz Asisst Gayrimenkul &amp; İnşaat'tan bağımsız hazırlanır.</p>
+<div class="pol"><h2>Resmî kaynaklar</h2><p class="lab">Haberlerdeki rakamlar yalnızca bu kurumlardan alınır.</p>${ROWS(POL_RES)}
+<h2>Piyasa verisi sağlayıcıları</h2><p class="lab">İlan verisi gerçekleşen satış ya da kira değil, ilandaki fiyattır; haberlerde bu ayrıca belirtilir.</p>${ROWS(POL_PRI)}
+<h2>Basın</h2><p>Farklı yayın çizgilerinden kaynaklar birlikte izlenir: AA, DHA, İHA; Yeni Asır, Ege Telgraf, Ege'de Son Söz, Hürriyet Ege; Ekonomim, Dünya, Sabah, Cumhuriyet, BirGün, Sözcü, NTV, CNN Türk.</p>
+<h2>Yayın ilkeleri</h2><ol><li>Resmî kaynakta doğrulanamayan rakam haberde kullanılmaz.</li><li>Tartışmalı konularda farklı çizgilerden en az iki kaynağa bakılır, tarafların görüşü birlikte verilir.</li><li>Sosyal medya yalnızca ipucu olarak kullanılır, kaynak gösterilmez.</li><li>Her haberin altında veri kaynağı ve haber kaynağı bağlantısıyla yer alır.</li><li>Basından metin kopyalanmaz; haberler özgün olarak yeniden yazılır.</li><li>İçerikler bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</li><li>Site her gün 07:41–22:41 arasında 3 saatte bir güncellenir; son güncelleme saati sayfanın başında yazar.</li></ol></div>`;
+ document.title="Kaynaklarımız ve yayın ilkelerimiz | İzmir Emlak Gündemi";R.classList.add("open");R.scrollTop=0;document.body.style.overflow="hidden";$("pbar").style.width="0";};
+const shut=()=>{R.classList.remove("open");document.body.style.overflow="";document.title="İzmir Emlak Gündemi";};
+R.addEventListener("scroll",()=>{const h=R.scrollHeight-R.clientHeight;$("pbar").style.width=(h>0?R.scrollTop/h*100:0)+"%";});
+$("close").onclick=home0;
+$("rhome").onclick=e=>{e.preventDefault();home0();};
+$("copy").onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(location.href).then(()=>{b.textContent="Kopyalandı"},()=>{b.textContent="Kopyalanamadı"})}catch(_){b.textContent="Kopyalanamadı"}};
+const route=()=>{const id=ST?PG:location.hash.slice(1);if(id==="kaynaklar"){policy();return;}const a=A.find(x=>x.id===id);if(a)open(a);else shut();};
+window.addEventListener("hashchange",route);
+const S=$("search");
+const sOpen=()=>{S.classList.add("open");$("q").value="";$("sr").innerHTML="";$("q").focus();};
+const sShut=()=>S.classList.remove("open");
+$("sopen").onclick=sOpen;
+S.addEventListener("click",e=>{if(e.target===S)sShut();});
+$("q").addEventListener("input",()=>{const q=$("q").value.trim().toLocaleLowerCase("tr");if(!q){$("sr").innerHTML="";return;}const hits=A.filter(a=>(a.cat+" "+a.title+" "+a.spot+" "+a.body.join(" ")).toLocaleLowerCase("tr").includes(q));
+ $("sr").innerHTML=hits.length?hits.map(a=>`<li data-id="${a.id}">${esc(a.title)}</li>`).join(""):`<li class="none">Sonuç bulunamadı.</li>`;});
+$("sr").onclick=e=>{const li=e.target.closest("li[data-id]");if(li){sShut();nav(li.dataset.id);}};
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();sOpen();}if(e.key==="Escape"){if(S.classList.contains("open"))sShut();else if(R.classList.contains("open"))home0();}});
+const tick=()=>{const d=new Date();try{$("clock").textContent=d.toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"});$("date").textContent=d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"long",year:"numeric",weekday:"long"});}catch(_){}};
+tick();setInterval(tick,30000);$("upd").textContent=UPDATED;
+{const lead=A.find(a=>a.mans)||A[0],last=[...A].sort((a,b)=>b.iso.localeCompare(a.iso))[0],nx=AGENDA[0];
+ $("brief").innerHTML=`<span><span class="dotr"></span>Manşet: <a href="${L(lead.id)}">${esc(lead.title)}</a></span><span>Son eklenen: <a href="${L(last.id)}">${esc(last.date)}</a></span>${nx?`<span>Sıradaki: ${esc(nx[0])}, ${esc(nx[1])}</span>`:""}`;}
+if(ST&&location.hash.startsWith("#bolum-")){const c=decodeURIComponent(location.hash.slice(7));if(CATS.includes(c))cat=c;}
+draw();route();
+}
+</script>
+</body>
+</html>

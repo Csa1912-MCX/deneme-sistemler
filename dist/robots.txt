@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://izmir-emlak-gundemi.pages.dev/sitemap.xml

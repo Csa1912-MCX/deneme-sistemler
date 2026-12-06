@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/data.js
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/*.jpg
+  Cache-Control: public, max-age=86400
